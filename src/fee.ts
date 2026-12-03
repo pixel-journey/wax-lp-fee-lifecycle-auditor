@@ -91,6 +91,11 @@ export function isAllIdle(r: ClassifyOk): boolean {
   return r.collects > 0 && r.idle === r.collects;
 }
 
+/** True when every classified collect was compound (followed by add in window). */
+export function isAllCompound(r: ClassifyOk): boolean {
+  return r.collects > 0 && r.compound === r.collects;
+}
+
 export function parseMoves(
   text: string
 ): { ok: false; reason: string } | { ok: true; moves: Move[] } {
