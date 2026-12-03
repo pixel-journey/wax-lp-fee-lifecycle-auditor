@@ -86,6 +86,11 @@ export function dominant(
   return hits[0];
 }
 
+/** True when every classified collect was idle (no compound, no extract). */
+export function isAllIdle(r: ClassifyOk): boolean {
+  return r.collects > 0 && r.idle === r.collects;
+}
+
 export function parseMoves(
   text: string
 ): { ok: false; reason: string } | { ok: true; moves: Move[] } {
