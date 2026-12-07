@@ -101,6 +101,13 @@ export function isAllExtract(r: ClassifyOk): boolean {
   return r.collects > 0 && r.extract === r.collects;
 }
 
+/** True when more than one outcome label appears among collects. */
+export function isMixedOutcome(r: ClassifyOk): boolean {
+  const labels =
+    (r.compound > 0 ? 1 : 0) + (r.extract > 0 ? 1 : 0) + (r.idle > 0 ? 1 : 0);
+  return labels > 1;
+}
+
 export function parseMoves(
   text: string
 ): { ok: false; reason: string } | { ok: true; moves: Move[] } {
