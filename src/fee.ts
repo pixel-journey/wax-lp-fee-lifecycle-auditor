@@ -108,6 +108,11 @@ export function isMixedOutcome(r: ClassifyOk): boolean {
   return labels > 1;
 }
 
+/** True when dominant classification is idle (including all-idle). */
+export function isDominantIdle(r: ClassifyOk): boolean {
+  return dominant(r) === "idle";
+}
+
 export function parseMoves(
   text: string
 ): { ok: false; reason: string } | { ok: true; moves: Move[] } {
