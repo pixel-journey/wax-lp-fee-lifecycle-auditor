@@ -96,6 +96,11 @@ export function isAllCompound(r: ClassifyOk): boolean {
   return r.collects > 0 && r.compound === r.collects;
 }
 
+/** True when every classified collect was extract (followed by swap in window). */
+export function isAllExtract(r: ClassifyOk): boolean {
+  return r.collects > 0 && r.extract === r.collects;
+}
+
 export function parseMoves(
   text: string
 ): { ok: false; reason: string } | { ok: true; moves: Move[] } {
