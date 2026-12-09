@@ -113,6 +113,11 @@ export function isDominantIdle(r: ClassifyOk): boolean {
   return dominant(r) === "idle";
 }
 
+/** True when at least one collect classified as idle. No pool is read. */
+export function hasIdleCollects(r: ClassifyOk): boolean {
+  return r.idle > 0;
+}
+
 export function parseMoves(
   text: string
 ): { ok: false; reason: string } | { ok: true; moves: Move[] } {
